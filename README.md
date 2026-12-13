@@ -117,23 +117,40 @@ $ echo $?
 
 ## In GitHub Actions
 
+Save this as `.github/workflows/guard-example.yml` in a checkout of this repository.
+The bundled toy guard **fails on purpose**. It gets 6 of 9 cases right and allows
+two calls it should deny. The job fails if accuracy falls below 90% or if even one
+false allow occurs. The JUnit report is still available in the run's artifacts.
+
 ```yaml
-- uses: actions/setup-python@v5
-  with:
-    python-version: "3.13"
-- run: pip install tool-call-eval
-- run: >
-    python -m tool_call_eval tests/guard_cases.jsonl
-    --guard-cmd "your-guard --policy policy.yaml"
-    --jobs 4 --fail-under 0.95 --max-false-allow 0 --junit guard-report.xml
-- uses: actions/upload-artifact@v4
-  if: always()
-  with:
-    name: guard-report
-    path: guard-report.xml
+name: Guard example
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m pip install .
+      - run: >-
+          python -m tool_call_eval examples/cases.jsonl
+          --guard examples.toy_guard:check
+          --fail-under 0.90 --max-false-allow 0
+          --junit guard-report.xml
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: guard-report
+          path: guard-report.xml
 ```
 
-The paths and the guard command are placeholders for your own. This snippet has not been run in a workflow.
+For your own project, replace the example cases and guard with your own. To call
+an external guard instead of a Python function, replace `--guard` and its value
+with `--guard-cmd "your-guard --policy policy.yaml"`.
 
 ## As a library
 
