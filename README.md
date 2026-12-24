@@ -122,7 +122,7 @@ $ echo $?
 ## In GitHub Actions
 
 Save this as `.github/workflows/guard-example.yml` in a checkout of this repository.
-The bundled toy guard **fails on purpose**. It gets 6 of 9 cases right and allows
+The bundled toy guard **fails on purpose**. It gets 14 of 17 cases right and allows
 two calls it should deny. The job fails if accuracy falls below 90% or if even one
 false allow occurs. The JUnit report is still available in the run's artifacts.
 
