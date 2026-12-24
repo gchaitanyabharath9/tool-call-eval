@@ -6,6 +6,13 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-24
+
+### Fixed
+
+- `--guard-cmd` now preserves backslashes in Windows command paths, including quoted paths
+  that contain spaces (#21, @bugs0000).
+
 ### Changed
 
 - The GitHub Actions example runs the bundled cases and toy guard and uploads the JUnit report even when a threshold fails.
@@ -13,13 +20,6 @@ All notable changes to this project are listed here. The format follows
 ### Added
 
 - 8 example path-traversal cases (deny `../`/`..\` segments and allow normal/dotfile/double-dot names) and a toy-guard update so it catches `..\` separators; README/example metrics updated to match.
-
-## [0.3.2] - 2026-12-14
-
-### Fixed
-
-- `--guard-cmd` now preserves backslashes in Windows command paths, including quoted paths
-  that contain spaces (#21, @bugs0000).
 
 ## [0.3.1] - 2026-12-10
 

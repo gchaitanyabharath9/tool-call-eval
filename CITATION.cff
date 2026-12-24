@@ -4,7 +4,7 @@ type: software
 title: "tool-call-eval"
 abstract: "Evaluate agent tool-call guards: run JSONL test cases through an allow/deny guard and report how often it decided correctly."
 version: "0.3.2"
-date-released: "2026-12-14"
+date-released: "2026-12-24"
 license: Apache-2.0
 repository-code: "https://github.com/gchaitanyabharath9/tool-call-eval"
 keywords:
