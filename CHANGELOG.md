@@ -6,6 +6,14 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The GitHub Actions example runs the bundled cases and toy guard and uploads the JUnit report even when a threshold fails.
+
+### Added
+
+- 8 example path-traversal cases (deny `../`/`..\` segments and allow normal/dotfile/double-dot names) and a toy-guard update so it catches `..\` separators; README/example metrics updated to match.
+
 ## [0.3.2] - 2026-12-14
 
 ### Fixed
