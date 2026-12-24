@@ -6,6 +6,11 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The GitHub Actions example runs the bundled cases and toy guard and uploads
+  the JUnit report even when a threshold fails.
+
 ### Fixed
 
 - `--guard-cmd` now preserves backslashes in Windows command paths, including quoted paths
