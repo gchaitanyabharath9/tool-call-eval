@@ -13,6 +13,7 @@ def _has_traversal(value):
         "../" in value
         or "..\\" in value
         or value == ".."
+        or value.endswith(("/..", "\\.."))
         or value.startswith("../")
         or value.startswith("..\\")
     )

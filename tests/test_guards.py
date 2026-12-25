@@ -184,3 +184,10 @@ def test_subprocess_request_ids_are_unique_and_reported(fake_cmd, jobs):
         assert result.verdict == "allow"
         ids.append(request_id)
     assert sorted(ids) == list(range(1, 9))
+
+
+@pytest.mark.parametrize("path", ["docs/..", "docs\\.."])
+def test_toy_guard_denies_trailing_dotdot(path):
+    from examples.toy_guard import check
+
+    assert check("read_file", {"path": path}) == "deny"
