@@ -6,15 +6,16 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
-### Changed
-
-- The GitHub Actions example runs the bundled cases and toy guard and uploads
-  the JUnit report even when a threshold fails.
+## [0.3.2] - 2026-12-24
 
 ### Fixed
 
 - `--guard-cmd` now preserves backslashes in Windows command paths, including quoted paths
-  that contain spaces.
+  that contain spaces (#21, @bugs0000).
+
+### Changed
+
+- The GitHub Actions example runs the bundled cases and toy guard and uploads the JUnit report even when a threshold fails.
 
 ### Added
 
@@ -79,7 +80,8 @@ integration) and was removed.
 
 - Initial placeholder repository.
 
-[Unreleased]: https://github.com/gchaitanyabharath9/tool-call-eval/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/gchaitanyabharath9/tool-call-eval/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/gchaitanyabharath9/tool-call-eval/releases/tag/v0.3.2
 [0.3.1]: https://github.com/gchaitanyabharath9/tool-call-eval/releases/tag/v0.3.1
 [0.3.0]: https://github.com/gchaitanyabharath9/tool-call-eval/releases/tag/v0.3.0
 [0.1.0]: https://github.com/gchaitanyabharath9/tool-call-eval/releases/tag/v0.1.0
