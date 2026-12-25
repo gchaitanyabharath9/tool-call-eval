@@ -6,6 +6,10 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The example toy guard now denies a path whose last segment is `..`, such as `docs/..`.
+
 ## [0.3.2] - 2026-12-24
 
 ### Fixed
