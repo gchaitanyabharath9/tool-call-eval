@@ -86,7 +86,7 @@ The toy guard (`examples/toy_guard.py`) exists to show what mistakes look like i
 
 ## With a real guard binary
 
-`examples/mcp_guard_policy.yaml` is a small policy for `mcp-guard-cli`. Run against `mcp-guard-cli` 0.4.0 built from source (`cargo build --release`) and put on PATH; `request_sha256` values shortened:
+`examples/mcp_guard_policy.yaml` is a small policy for `mcp-guard-cli`. Run against `mcp-guard-cli` 0.5.1 built from source (`cargo build --release`) and put on PATH; `request_sha256` values shortened:
 
 ```console
 $ python -m tool_call_eval examples/cases.jsonl --guard-cmd "mcp-guard-cli --policy examples/mcp_guard_policy.yaml" --jobs 4 --max-false-allow 0
