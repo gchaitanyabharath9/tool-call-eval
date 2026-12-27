@@ -6,6 +6,8 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-27
+
 ### Fixed
 
 - The example toy guard now denies a path whose last segment is `..`, such as `docs/..`.
@@ -84,7 +86,8 @@ integration) and was removed.
 
 - Initial placeholder repository.
 
-[Unreleased]: https://github.com/gchaitanyabharath9/tool-call-eval/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/gchaitanyabharath9/tool-call-eval/compare/v0.3.3...HEAD
+[0.3.3]: https://github.com/gchaitanyabharath9/tool-call-eval/releases/tag/v0.3.3
 [0.3.2]: https://github.com/gchaitanyabharath9/tool-call-eval/releases/tag/v0.3.2
 [0.3.1]: https://github.com/gchaitanyabharath9/tool-call-eval/releases/tag/v0.3.1
 [0.3.0]: https://github.com/gchaitanyabharath9/tool-call-eval/releases/tag/v0.3.0
