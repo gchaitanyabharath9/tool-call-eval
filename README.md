@@ -11,7 +11,7 @@ A "guard" here is anything that looks at a tool call an agent wants to make (a t
 
 ## Install
 
-Nothing is published to PyPI. Install from git, or run from a clone:
+Install from PyPI, or run directly from a clone:
 
 ```console
 $ pip install tool-call-eval
