@@ -10,6 +10,8 @@ import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import pytest
+
 from tool_call_eval.cases import EXPECTED_VALUES, Case, CaseFileError, load_cases, parse_cases
 from tool_call_eval.guards import VERDICTS, GuardResult, callable_guard, tool_call_request
 from tool_call_eval.report import evaluate
@@ -197,3 +199,13 @@ def test_callable_guard_survives_hostile_return_values():
         assert report.results[0].verdict in VERDICTS
         if value not in ("allow", "deny"):
             assert report.results[0].verdict == "error"
+
+
+@pytest.mark.parametrize("line", [
+    "[" * 200_000,
+    '{"id":"a","tool":"t","arguments":{"a":' + "[" * 100_000 + "]" * 100_000
+    + '},"expected":"allow","tags":[]}',
+])
+def test_deeply_nested_json_is_a_case_file_error(line):
+    with pytest.raises(CaseFileError, match="nested too deeply"):
+        parse_cases([line])

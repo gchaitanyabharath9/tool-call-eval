@@ -6,6 +6,11 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Fuzzing
+
+- A deeply nested case line now raises `CaseFileError` instead of `RecursionError`.
+- Added an Atheris fuzz target for the case parser, run on pull requests and nightly.
+
 ### Security scan, 2026-12-29 (not released)
 
 - fix(security): address the 2026-12-28 scan findings (#38)

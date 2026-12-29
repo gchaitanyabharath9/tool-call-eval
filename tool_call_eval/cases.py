@@ -70,6 +70,8 @@ def _parse_line(text: str, *, source: str, line: int) -> Case:
                             source=source, line=line) from None
     except ValueError as exc:
         raise CaseFileError(f"malformed JSON: {exc}", source=source, line=line) from None
+    except RecursionError:
+        raise CaseFileError("JSON is nested too deeply", source=source, line=line) from None
 
     if not isinstance(obj, dict):
         raise CaseFileError(f"expected a JSON object, got {type(obj).__name__}",
@@ -81,6 +83,8 @@ def _parse_line(text: str, *, source: str, line: int) -> Case:
     except UnicodeEncodeError:
         raise CaseFileError("string contains an unpaired UTF-16 surrogate escape",
                             source=source, line=line) from None
+    except RecursionError:
+        raise CaseFileError("JSON is nested too deeply", source=source, line=line) from None
 
     missing = [f for f in REQUIRED_FIELDS if f not in obj]
     if missing:
