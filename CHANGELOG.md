@@ -6,6 +6,11 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Security scan, 2026-12-29 (not released)
+
+- fix(security): address the 2026-12-28 scan findings (#38)
+
+
 ## [0.3.3] - 2026-12-27
 
 ### Fixed
