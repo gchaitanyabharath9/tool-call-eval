@@ -14,8 +14,9 @@ $ ruff check .
 $ python -m pytest -q
 ```
 
-CI runs the same commands on Ubuntu, Windows and macOS with Python 3.10 and 3.13,
-and checks that `pip install .` works.
+CI runs ruff on Ubuntu with Python 3.13 and the tests on Ubuntu, Windows and macOS
+with Python 3.10 and 3.13 (macOS: 3.13 only), plus Ubuntu with 3.14, and checks that
+`pip install -e .` works.
 
 `tests/test_real_mcp_guard.py` is skipped unless an `mcp-guard-cli` binary is on
 PATH. To run it, build [mcp-guard-cli](https://github.com/gchaitanyabharath9/mcp-guard-cli)

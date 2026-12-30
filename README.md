@@ -185,6 +185,10 @@ Path("report.xml").write_text(report.to_junit_xml(), encoding="utf-8")
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
+## Security
+
+Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md), which also records the latest security scan and its known open items.
+
 ## License
 
 Apache-2.0, see [LICENSE](LICENSE). © Chaitanya Bharath Gopu.
